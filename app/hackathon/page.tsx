@@ -220,12 +220,6 @@ function TrackPanel({ track }: { track: Track }) {
               {c.sections.map((sec) => (
                 <ChallengeSection key={sec.heading} section={sec} />
               ))}
-              {c.milestones && (
-                <a href="#milestones" className="group/l inline-flex items-center gap-1 text-sm font-semibold text-[#5b41cf]">
-                  The four milestones get you there
-                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover/l:translate-x-0.5" />
-                </a>
-              )}
             </div>
           </details>
         ))}
@@ -358,10 +352,10 @@ export default function HackathonPage() {
         <section id="milestones" className="relative isolate mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 md:py-28">
           <Aurora className="-right-52 top-20 h-[620px] w-[760px] opacity-50" />
           <div className="reveal max-w-3xl">
-            <Eyebrow>Challenge 1 starts here</Eyebrow>
+            <Eyebrow>Every team starts here</Eyebrow>
             <Title text="Four milestones to your first data space." accent="your first data space." className="mt-3 text-4xl leading-[1.08] md:text-[56px]" />
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/75">
-              Each one ends with something you can see. Together they take about an hour: Challenge 1 asks you to do it in under 60 minutes.
+              An authority, a provider and a consumer, with a contract negotiated and the data transferred: the data space every challenge builds on. Each milestone ends with something you can see, and together they take under an hour, from a clean machine.
             </p>
           </div>
           <ol data-progress data-start="0.62" data-end="0.72" className="relative mt-14 space-y-5">
@@ -414,7 +408,7 @@ export default function HackathonPage() {
               <Eyebrow>Then</Eyebrow>
               <Title text="Pick a challenge." accent="challenge." className="mt-3 text-5xl leading-[1.05] md:text-[72px]" />
               <p className="mt-5 text-lg leading-relaxed text-ink/75">
-                Four challenges in two tracks. Each track has its own judging and its own prize.
+                Three challenges in two tracks, on top of the data space you just built. Each track has its own judging and its own prize.
               </p>
             </div>
           </div>

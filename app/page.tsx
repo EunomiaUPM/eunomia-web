@@ -249,7 +249,7 @@ export default function HomePage() {
             <ArrowUpRight aria-hidden className="mb-auto ml-auto size-6 text-ink/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             <p className="text-sm font-semibold">{hackathon.dateLabel}</p>
             <h2 className="font-soft mt-2 text-4xl leading-[1.08]">Build on it with us at the hackathon</h2>
-            <p className="mt-3 text-ink/85">One day at ETSIT UPM and online. Four challenges, an iPad Pro or €1,000 to win.</p>
+            <p className="mt-3 text-ink/85">One day at ETSIT UPM and online. Three challenges, an iPad Pro or €1,000 to win.</p>
           </Link>
           <a href={deployment.web} className="card card-link reveal group flex min-h-64 flex-col justify-end rounded-[32px] p-9">
             <ArrowUpRight aria-hidden className="mb-auto ml-auto size-6 text-ink/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

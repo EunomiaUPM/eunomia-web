@@ -104,8 +104,6 @@ export type Challenge = {
   title: string;
   tagline: string;
   prize?: string;
-  /** Challenge 1 is the milestones, against the clock. */
-  milestones?: boolean;
   sections: Section[];
 };
 
@@ -123,40 +121,12 @@ export const tracks: Track[] = [
   {
     id: 'upm',
     name: 'UPM challenges',
-    span: 'Challenges 1, 2 and 3',
+    span: 'Challenges 1 and 2',
     prize: '2 × iPad Pro',
-    prizeNote: 'One for the winning team of Challenge 2, one for the winning team of Challenge 3.',
+    prizeNote: 'One for the winning team of Challenge 1, one for the winning team of Challenge 2.',
     challenges: [
       {
         number: '1',
-        title: 'Data Space in 60 Minutes',
-        tagline: 'The deployment race',
-        milestones: true,
-        sections: [
-          {
-            heading: 'Context',
-            text: [
-              'One of the biggest brakes on adopting federated data spaces is the initial complexity: configuration, catalog negotiation, connectors to start. EUNOMIA wants to break that barrier and bring the entry curve down to minutes.',
-            ],
-          },
-          {
-            heading: 'The challenge',
-            text: ['Starting from the EUNOMIA base artefacts and repositories (eunomia-deployment), configure, start and orchestrate a working data space ecosystem with:'],
-            ordered: true,
-            items: [
-              ['An authority environment:', 'issuing and validating identities and credentials.'],
-              ['At least one provider node:', 'publishing DCAT catalogs and data services.'],
-              ['At least one consumer node:', 'negotiating a contract over the Dataspace Protocol and actually transferring the data.'],
-            ],
-          },
-          {
-            heading: 'Key milestone',
-            text: ['The whole cycle (bootstrapping, negotiation and transfer) completes and is verified in under 60 minutes, from a clean environment.'],
-          },
-        ],
-      },
-      {
-        number: '2',
         title: 'Ephemeral Data Spaces on the Fly for Disasters',
         tagline: 'The DANA scenario',
         prize: 'iPad Pro',
@@ -174,6 +144,15 @@ export const tracks: Track[] = [
               ['Immediate ingestion and exchange of critical streams:', 'flooded spots in real time, road status, the location of trapped people and the supplies needed.'],
               ['Official and unofficial actors working side by side:', 'UME, Civil Protection, AEMET and 112, together with volunteer platforms, machinery companies and NGOs.'],
               ['Contingency channels:', 'a field node joins the network in minutes and starts sending telemetry, without weeks of bureaucratic approval.'],
+              ['Resilience:', 'the network keeps moving data when a central or coordinating node goes down.'],
+            ],
+          },
+          {
+            heading: 'Ground rules',
+            items: [
+              'Build a use case of interest, with the end systems that emit, query and consume the data, as many as a real deployment would have.',
+              'Every data transfer is first published in the data space catalog, then negotiated as a contract, then transferred.',
+              'The topology of the use case is up to you.',
             ],
           },
           {
@@ -183,7 +162,7 @@ export const tracks: Track[] = [
         ],
       },
       {
-        number: '3',
+        number: '2',
         title: 'Cloud-Native Multi-Environment Orchestration and Elastic Resilience',
         tagline: 'From localhost to production',
         prize: 'iPad Pro',
@@ -204,6 +183,12 @@ export const tracks: Track[] = [
             ],
           },
           {
+            heading: 'Beyond the data space',
+            text: [
+              'Deploying the data space systems is not enough: the end systems that produce the data and the consumers that use it have to deploy just as easily, in a topology that emulates a real deployment.',
+            ],
+          },
+          {
             heading: 'Expected result',
             text: ['A cloud-native, resilient and observable deployment base, that can also be used for fast deployments in emergencies.'],
           },
@@ -214,14 +199,14 @@ export const tracks: Track[] = [
   {
     id: 'tree',
     name: 'Tree Technology challenge',
-    span: 'Challenge 4',
+    span: 'Challenge 3',
     prize: '€1,000',
-    prizeNote: 'For the winning team of Challenge 4.',
+    prizeNote: 'For the winning team of Challenge 3.',
     funding:
       'This project has received funding from the European Union’s Horizon Europe research and innovation programme under grant agreement No 101168467.',
     challenges: [
       {
-        number: '4',
+        number: '3',
         title: 'TrustED PETs Transformer',
         tagline: 'Protect the data, keep its value',
         prize: '€1,000',
@@ -306,7 +291,7 @@ export const upmJudging = {
   ] as Criterion[],
   technical: [
     {
-      challenge: '2',
+      challenge: '1',
       title: 'Ephemeral data spaces on the fly (DANA)',
       note: 'Build a use case of interest, with the end systems that emit, query and consume the data. Every data transfer must first be published in the data space catalog, then negotiated as a contract and transferred. The topology of the use case is up to you.',
       criteria: [
@@ -318,7 +303,7 @@ export const upmJudging = {
       ] as Criterion[],
     },
     {
-      challenge: '3',
+      challenge: '2',
       title: 'Cloud-native multi-environment orchestration',
       note: 'Improve how the systems deploy to cloud and multi-cloud environments, automating the deployment of the current environment. Not only the data space systems: deploying the end data systems and the consumers has to be ergonomic too.',
       criteria: [
@@ -446,7 +431,7 @@ export const faq = [
   },
   {
     q: 'Do I need to know what a data space is?',
-    a: 'No. The milestones teach it by doing: identity, catalog, contract, data. The morning session explains every challenge before teams form.',
+    a: 'No. Every team starts with the four milestones, which teach it by doing: identity, catalog, contract, data. The morning session explains every challenge before teams form.',
   },
   {
     q: 'What do I need to install?',
@@ -454,7 +439,7 @@ export const faq = [
   },
   {
     q: 'Which challenges have a prize?',
-    a: 'Challenges 2 and 3 win an iPad Pro each, and Challenge 4 wins €1,000. Challenge 1 is the race to a working data space, and the best way into the others.',
+    a: 'Challenges 1 and 2 win an iPad Pro each, and Challenge 3 wins €1,000.',
   },
   {
     q: 'Can I keep going afterwards?',
